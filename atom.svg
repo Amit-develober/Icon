@@ -9,26 +9,36 @@
  <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
 </defs>
 <circle cx="350" cy="350" r="290" fill="url(#bg)"/>
-<circle cx="350" cy="350" r="112" fill="#a9e915" opacity=".22" filter="url(#blur)"/>
+<circle cx="350" cy="350" r="112" fill="#a9e915" opacity=".22" filter="url(#blur)"><animate attributeName="opacity" values=".15;.32;.15" dur="4.5s" repeatCount="indefinite"/></circle>
 <g fill="none" stroke-linecap="round">
- <ellipse cx="350" cy="350" rx="270" ry="112" transform="rotate(-28 350 350)" stroke="#9bdc1b" stroke-width="13" opacity=".2" filter="url(#soft)"/>
- <ellipse cx="350" cy="350" rx="270" ry="112" transform="rotate(-28 350 350)" stroke="url(#ring)" stroke-width="4"/>
- <ellipse cx="350" cy="350" rx="270" ry="112" transform="rotate(48 350 350)" stroke="#b8f52c" stroke-width="13" opacity=".16" filter="url(#soft)"/>
- <ellipse cx="350" cy="350" rx="270" ry="112" transform="rotate(48 350 350)" stroke="url(#ring)" stroke-width="4"/>
- <ellipse cx="350" cy="350" rx="270" ry="112" transform="rotate(105 350 350)" stroke="#b8f52c" stroke-width="12" opacity=".16" filter="url(#soft)"/>
- <ellipse cx="350" cy="350" rx="270" ry="112" transform="rotate(105 350 350)" stroke="url(#ring)" stroke-width="4"/>
+ <g><animateTransform attributeName="transform" type="rotate" from="0 350 350" to="360 350 350" dur="24s" repeatCount="indefinite"/>
+  <ellipse cx="350" cy="350" rx="270" ry="112" transform="rotate(-28 350 350)" stroke="#9bdc1b" stroke-width="13" opacity=".2" filter="url(#soft)"/>
+  <ellipse cx="350" cy="350" rx="270" ry="112" transform="rotate(-28 350 350)" stroke="url(#ring)" stroke-width="4"/>
+ </g>
+ <g><animateTransform attributeName="transform" type="rotate" from="0 350 350" to="-360 350 350" dur="31s" repeatCount="indefinite"/>
+  <ellipse cx="350" cy="350" rx="270" ry="112" transform="rotate(48 350 350)" stroke="#b8f52c" stroke-width="13" opacity=".16" filter="url(#soft)"/>
+  <ellipse cx="350" cy="350" rx="270" ry="112" transform="rotate(48 350 350)" stroke="url(#ring)" stroke-width="4"/>
+ </g>
+ <g><animateTransform attributeName="transform" type="rotate" from="0 350 350" to="360 350 350" dur="38s" repeatCount="indefinite"/>
+  <ellipse cx="350" cy="350" rx="270" ry="112" transform="rotate(105 350 350)" stroke="#b8f52c" stroke-width="12" opacity=".16" filter="url(#soft)"/>
+  <ellipse cx="350" cy="350" rx="270" ry="112" transform="rotate(105 350 350)" stroke="url(#ring)" stroke-width="4"/>
+ </g>
 </g>
 <g filter="url(#glow)">
- <circle cx="174" cy="269" r="27" fill="url(#glass)" stroke="#dfff7a" stroke-width="3"/>
- <circle cx="174" cy="269" r="17" fill="none" stroke="#f3ffd0" stroke-opacity=".5" stroke-width="2"/>
- <circle cx="534" cy="206" r="25" fill="url(#glass)" stroke="#dfff7a" stroke-width="3"/>
- <circle cx="534" cy="206" r="15" fill="none" stroke="#f3ffd0" stroke-opacity=".5" stroke-width="2"/>
- <circle cx="463" cy="501" r="27" fill="url(#glass)" stroke="#dfff7a" stroke-width="3"/>
- <circle cx="463" cy="501" r="17" fill="none" stroke="#f3ffd0" stroke-opacity=".5" stroke-width="2"/>
+ <g><animateTransform attributeName="transform" type="rotate" from="0 350 350" to="360 350 350" dur="9s" repeatCount="indefinite"/>
+  <circle cx="174" cy="269" r="27" fill="url(#glass)" stroke="#dfff7a" stroke-width="3"/><circle cx="174" cy="269" r="17" fill="none" stroke="#f3ffd0" stroke-opacity=".5" stroke-width="2"/>
+ </g>
+ <g><animateTransform attributeName="transform" type="rotate" from="0 350 350" to="-360 350 350" dur="12s" repeatCount="indefinite"/>
+  <circle cx="534" cy="206" r="25" fill="url(#glass)" stroke="#dfff7a" stroke-width="3"/><circle cx="534" cy="206" r="15" fill="none" stroke="#f3ffd0" stroke-opacity=".5" stroke-width="2"/>
+ </g>
+ <g><animateTransform attributeName="transform" type="rotate" from="0 350 350" to="360 350 350" dur="15s" repeatCount="indefinite"/>
+  <circle cx="463" cy="501" r="27" fill="url(#glass)" stroke="#dfff7a" stroke-width="3"/><circle cx="463" cy="501" r="17" fill="none" stroke="#f3ffd0" stroke-opacity=".5" stroke-width="2"/>
+ </g>
 </g>
-<circle cx="350" cy="350" r="100" fill="#a9e915" opacity=".3" filter="url(#blur)"/>
+<circle cx="350" cy="350" r="100" fill="#a9e915" opacity=".3" filter="url(#blur)"><animate attributeName="opacity" values=".18;.38;.18" dur="3.8s" repeatCount="indefinite"/></circle>
 <circle cx="350" cy="350" r="88" fill="url(#core)" stroke="#e7ff9b" stroke-width="3" filter="url(#glow)"/>
 <path d="M292 307c14-34 52-55 86-45" fill="none" stroke="#fff" stroke-opacity=".68" stroke-width="10" stroke-linecap="round" filter="url(#soft)"/>
 <path d="M294 303c15-25 42-39 70-39" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
 <g fill="#c7ff22"><circle cx="85" cy="125" r="3"/><circle cx="610" cy="115" r="2.5"/><circle cx="595" cy="580" r="3"/><circle cx="112" cy="550" r="2"/></g>
+<style>@media (prefers-reduced-motion: reduce){animate,animateTransform{display:none}}</style>
 </svg>
