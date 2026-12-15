@@ -143,8 +143,8 @@ if (host) {
   function animate() {
     frame = requestAnimationFrame(animate);
     if (!visible) return;
-    const t = clock.getElapsedTime();
     const delta = Math.min(clock.getDelta(), 0.04);
+    const t = clock.elapsedTime;
     smoothX += (targetX - smoothX) * 0.045;
     smoothY += (targetY - smoothY) * 0.045;
 
