@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs>
+ <linearGradient id="g" x1="18" y1="14" x2="104" y2="116" gradientUnits="userSpaceOnUse"><stop stop-color="#29d7ff"/><stop offset=".52" stop-color="#3268ff"/><stop offset="1" stop-color="#a34cff"/></linearGradient>
+ <linearGradient id="orbit" x1="10" y1="40" x2="116" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#35e6ff"/><stop offset=".55" stop-color="#8c62ff"/><stop offset="1" stop-color="#35e6ff"/></linearGradient>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="128" height="128" rx="28" fill="#0b1020"/>
+<path d="M64 19 108 103H87L64 58 41 103H20L64 19Z" fill="url(#g)"/>
+<path d="M64 61 75 82H53L64 61Z" fill="#0b1020"/>
+<g fill="none" stroke="url(#orbit)" stroke-width="5" stroke-linecap="round" filter="url(#glow)">
+ <ellipse cx="64" cy="67" rx="52" ry="21" transform="rotate(-24 64 67)" stroke-dasharray="235 92">
+  <animateTransform attributeName="transform" type="rotate" from="-24 64 67" to="336 64 67" dur="7s" repeatCount="indefinite"/>
+  <animate attributeName="stroke-dashoffset" values="0;-327;0" dur="7s" repeatCount="indefinite"/>
+ </ellipse>
+</g>
+<circle cx="104" cy="31" r="4" fill="#39e5ff"><animate attributeName="opacity" values=".35;1;.35" dur="1.8s" repeatCount="indefinite"/></circle>
+<circle cx="24" cy="96" r="3" fill="#a34cff"><animate attributeName="r" values="2;4;2" dur="2s" repeatCount="indefinite"/></circle>
+</svg>
