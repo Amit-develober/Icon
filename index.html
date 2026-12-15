@@ -205,6 +205,14 @@ footer{
   .about-copy{font-size:1rem;line-height:1.85}
 }
 
+/* Hide the decorative atom entirely on mobile; keep hero spacing natural. */
+@media (max-width: 700px) {
+  .hero-art,
+  #heroArt,
+  #atom {
+    display: none !important;
+  }
+}
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a><div class="noise"></div><div class="progress" id="progress"></div>
