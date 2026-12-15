@@ -13,8 +13,9 @@ if (host) {
   } catch (error) {
     host.classList.add('webgl-unavailable');
     console.warn('The interactive atom could not start; showing the lightweight fallback.', error);
-    return;
+    renderer = null;
   }
+  if (renderer) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -163,7 +164,7 @@ if (host) {
   visibility.observe(host);
 
   function animate() {
-    frame = requestAnimationFrame(animate);
+    if (!prefersReduced) frame = requestAnimationFrame(animate);
     if (!visible || document.hidden) return;
     const delta = Math.min(clock.getDelta(), 0.04);
     const t = clock.elapsedTime;
@@ -200,4 +201,5 @@ if (host) {
     host.removeEventListener('pointerleave', resetPointer);
     host.removeEventListener('click', triggerSpin);
   }, { once: true });
+  }
 }
