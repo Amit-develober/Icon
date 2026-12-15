@@ -169,20 +169,23 @@ if (host) {
     smoothY += (targetY - smoothY) * 0.045;
 
     if (!prefersReduced) {
-      atom.rotation.y += delta * (performance.now() < spinBoostUntil ? 1.05 : 0.12);
+      const boost = performance.now() < spinBoostUntil ? 1.05 : 0.16;
+      atom.rotation.y += delta * boost;
       atom.rotation.x += (smoothY * 0.12 - atom.rotation.x) * 0.035;
       atom.rotation.z += (smoothX * 0.10 - atom.rotation.z) * 0.035;
       nucleus.scale.setScalar(1 + Math.sin(t * 1.25) * 0.035);
       aura.material.opacity = 0.065 + (Math.sin(t * 1.4) + 1) * 0.012;
-      electronRigs.forEach((rig, i) => {
-        const p = (rig.phase + t * rig.speed * 0.16 + 1) % 1;
-        const point = rig.curve.getPoint(p);
-        rig.electron.position.set(point.x, point.y, 0);
-        const pulse = 1 + Math.sin(t * 3.2 + i * 1.8) * 0.06;
-        rig.electron.scale.setScalar(pulse);
-      });
       dust.rotation.y = t * 0.018;
     }
+    electronRigs.forEach((rig, i) => {
+      const p = prefersReduced ? rig.phase : ((rig.phase + t * rig.speed * 0.16) % 1 + 1) % 1;
+      const point = rig.curve.getPoint(p);
+      rig.electron.position.set(point.x, point.y, 0);
+      if (!prefersReduced) {
+        const pulse = 1 + Math.sin(t * 3.2 + i * 1.8) * 0.06;
+        rig.electron.scale.setScalar(pulse);
+      }
+    });
     renderer.render(scene, camera);
   }
   animate();
