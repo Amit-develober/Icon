@@ -30,26 +30,27 @@ if (host) {
 
   // Soft luminous aura behind the nucleus.
   const aura = new THREE.Mesh(
-    new THREE.SphereGeometry(1.32, 48, 48),
+    new THREE.SphereGeometry(0.48, 48, 48),
     new THREE.MeshBasicMaterial({ color: 0x9cdb18, transparent: true, opacity: 0.075, side: THREE.BackSide, depthWrite: false })
   );
   atom.add(aura);
 
-  const nucleus = new THREE.Mesh(
-    new THREE.SphereGeometry(0.92, 64, 64),
-    new THREE.MeshPhysicalMaterial({
-      color: 0xb8ed37, emissive: 0x4d7800, emissiveIntensity: 0.62,
-      metalness: 0.12, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.12
-    })
-  );
+  // Compact nucleus: tiny luminous proton/neutron beads, not a large central ball.
+  const nucleus = new THREE.Group();
+  const nucleonMaterials = [
+    new THREE.MeshPhysicalMaterial({ color: 0xdfff83, emissive: 0x638d0b, emissiveIntensity: 0.8, metalness: 0.12, roughness: 0.22, clearcoat: 1 }),
+    new THREE.MeshPhysicalMaterial({ color: 0xb5d8a0, emissive: 0x29451b, emissiveIntensity: 0.35, metalness: 0.18, roughness: 0.28, clearcoat: 1 })
+  ];
+  const nucleonPositions = [
+    [0,0,0],[0.105,0.045,0.045],[-0.09,0.075,-0.04],[0.045,-0.11,-0.045],
+    [-0.11,-0.06,0.07],[0.02,0.13,0.075],[0.12,-0.025,-0.09],[-0.035,-0.04,-0.13]
+  ];
+  nucleonPositions.forEach((pos, i) => {
+    const bead = new THREE.Mesh(new THREE.SphereGeometry(0.105, 24, 24), nucleonMaterials[i % 2]);
+    bead.position.set(...pos);
+    nucleus.add(bead);
+  });
   atom.add(nucleus);
-
-  const nucleusHighlight = new THREE.Mesh(
-    new THREE.SphereGeometry(0.925, 48, 48),
-    new THREE.MeshBasicMaterial({ color: 0xf0ffc0, transparent: true, opacity: 0.08, wireframe: false })
-  );
-  nucleusHighlight.scale.set(1.008, 1.008, 1.008);
-  atom.add(nucleusHighlight);
 
   const orbitSpecs = [
     { rx: 2.55, ry: 0.98, rot: [-0.48, 0.12, -0.52], speed: 0.72, phase: 0.05 },
@@ -113,6 +114,12 @@ if (host) {
   scene.add(dust);
 
   let targetX = 0, targetY = 0, smoothX = 0, smoothY = 0;
+  let spinBoostUntil = 0;
+  const triggerSpin = () => { spinBoostUntil = performance.now() + 2600; }; 
+  host.addEventListener('click', triggerSpin);
+  host.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); triggerSpin(); }
+  });
   const onPointerMove = event => {
     const rect = host.getBoundingClientRect();
     targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 0.72;
@@ -149,10 +156,10 @@ if (host) {
     smoothY += (targetY - smoothY) * 0.045;
 
     if (!prefersReduced) {
-      atom.rotation.y += delta * 0.085;
+      atom.rotation.y += delta * (performance.now() < spinBoostUntil ? 1.05 : 0.12);
       atom.rotation.x += (smoothY * 0.12 - atom.rotation.x) * 0.035;
       atom.rotation.z += (smoothX * 0.10 - atom.rotation.z) * 0.035;
-      nucleus.scale.setScalar(1 + Math.sin(t * 1.25) * 0.012);
+      nucleus.scale.setScalar(1 + Math.sin(t * 1.25) * 0.035);
       aura.material.opacity = 0.065 + (Math.sin(t * 1.4) + 1) * 0.012;
       electronRigs.forEach((rig, i) => {
         const p = (rig.phase + t * rig.speed * 0.16 + 1) % 1;
@@ -173,5 +180,6 @@ if (host) {
     visibility.disconnect();
     host.removeEventListener('pointermove', onPointerMove);
     host.removeEventListener('pointerleave', resetPointer);
+    host.removeEventListener('click', triggerSpin);
   }, { once: true });
 }
