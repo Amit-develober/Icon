@@ -63,7 +63,9 @@ if (host) {
   const orbitSpecs = [
     { rx: 2.55, ry: 0.98, rot: [-0.48, 0.12, -0.52], speed: 0.72, phase: 0.05 },
     { rx: 2.5, ry: 1.02, rot: [0.88, 0.28, 0.78], speed: -0.58, phase: 2.25 },
-    { rx: 2.48, ry: 0.96, rot: [1.42, -0.58, -0.12], speed: 0.49, phase: 4.1 }
+    { rx: 2.48, ry: 0.96, rot: [1.42, -0.58, -0.12], speed: 0.49, phase: 4.1 },
+    { rx: 2.78, ry: 0.78, rot: [-1.12, 0.72, 0.34], speed: -0.38, phase: 1.35 },
+    { rx: 2.25, ry: 1.18, rot: [0.34, -1.02, 1.18], speed: 0.31, phase: 3.25 }
   ];
   const electronRigs = [];
 
