@@ -1,442 +1,217 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amit Kushwaha | Professional Cyber Security & Python Developer Portfolio</title>
-    <meta name="description" content="Portfolio of Amit Kushwaha, a Class 11 student and Cyber Security enthusiast specializing in Python and Vibe Coding.">
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-    <link rel="icon" type="image/png" href="logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f9fc">
+  <meta name="description" content="Amit's developer portfolio — selected projects, experiments, and things built with code.">
+  <title>Amit | Developer Portfolio</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8f9fc;
+      --surface: rgba(255,255,255,.82);
+      --ink: #171923;
+      --muted: #687080;
+      --line: #e7e9f0;
+      --purple: #6658e8;
+      --purple-soft: #efedff;
+      --green: #16845b;
+      --shadow: 0 18px 55px rgba(30,35,70,.07);
+      --mono: "DM Mono", monospace;
+      --sans: "Manrope", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink); background: var(--bg);
+      font-family: var(--sans); line-height: 1.65; overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 12% 5%, rgba(112,97,245,.12), transparent 34%),
+        radial-gradient(ellipse at 90% 28%, rgba(55,190,159,.09), transparent 30%);
+    }
+    a { color: inherit; }
+    .wrap { width: min(1080px, calc(100% - 44px)); margin: 0 auto; }
+    header { padding: 22px 0; }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: -.04em; }
+    .brand img { width: 38px; height: 38px; border-radius: 12px; object-fit: cover; }
+    .brand span { font-size: 1.05rem; }
+    .nav-right { display: flex; align-items: center; gap: 25px; }
+    .nav-right a { color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 700; transition: color .2s; }
+    .nav-right a:hover { color: var(--purple); }
+    .github-link { display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px; border: 1px solid var(--line); border-radius: 999px; background: white; color: var(--ink)!important; }
+    .github-link svg { width: 17px; height: 17px; }
+    .hero { padding: 100px 0 76px; max-width: 800px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px; border: 1px solid #e4e1ff; border-radius: 999px; background: rgba(255,255,255,.7); color: #5548c8; font: 500 .75rem var(--mono); }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #27a879; box-shadow: 0 0 0 4px #dff5ec; }
+    h1 { margin: 25px 0 17px; font-size: clamp(3rem, 8vw, 5.8rem); line-height: 1.04; letter-spacing: -.075em; font-weight: 800; }
+    .gradient { color: var(--purple); }
+    .intro { max-width: 610px; margin: 0; color: var(--muted); font-size: clamp(1rem, 2vw, 1.15rem); line-height: 1.9; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 18px; border-radius: 12px; text-decoration: none; font-size: .88rem; font-weight: 800; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: white; background: var(--ink); box-shadow: 0 8px 22px rgba(23,25,35,.14); }
+    .btn-secondary { color: var(--ink); background: white; border: 1px solid var(--line); }
+    .btn svg { width: 16px; height: 16px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 23px; }
+    .section-kicker { color: var(--purple); font: 500 .72rem var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+    h2 { margin: 7px 0 0; font-size: clamp(1.7rem, 4vw, 2.25rem); letter-spacing: -.055em; }
+    .count { color: var(--muted); font: .78rem var(--mono); white-space: nowrap; }
+    .projects { padding: 22px 0 90px; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .project-card {
+      position: relative; display: flex; flex-direction: column; min-height: 310px; padding: 23px;
+      border: 1px solid var(--line); border-radius: 20px; background: var(--surface);
+      box-shadow: 0 5px 20px rgba(30,35,70,.025); overflow: hidden;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .project-card:hover { transform: translateY(-6px); border-color: #d8d3ff; box-shadow: var(--shadow); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .project-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; color: var(--purple); background: var(--purple-soft); }
+    .project-icon svg { width: 23px; height: 23px; }
+    .repo-mark { color: #9aa1ae; }
+    .repo-mark svg { width: 18px; height: 18px; }
+    .project-card h3 { margin: 25px 0 8px; font-size: 1.22rem; letter-spacing: -.04em; }
+    .project-card p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.8; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
+    .tag { padding: 5px 9px; border-radius: 7px; background: #f0f1f6; color: #626a79; font: .68rem var(--mono); }
+    .card-links { display: flex; align-items: center; gap: 17px; margin-top: auto; padding-top: 24px; }
+    .card-links a { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); text-decoration: none; font-size: .79rem; font-weight: 800; }
+    .card-links a:first-child { color: var(--purple); }
+    .card-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .card-links svg { width: 14px; height: 14px; }
+    .about { padding: 0 0 90px; }
+    .about-panel { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 27px 30px; border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,.65); }
+    .about-panel p { max-width: 650px; margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
+    .about-label { color: var(--purple); font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+    .about-panel strong { display: block; font-size: 1.1rem; letter-spacing: -.03em; }
+    .about-stamp { flex: 0 0 auto; display: grid; place-items: center; width: 66px; height: 66px; border-radius: 20px; color: var(--purple); background: var(--purple-soft); font: 1.15rem var(--mono); }
+    footer { border-top: 1px solid var(--line); padding: 23px 0 30px; color: var(--muted); font-size: .78rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+    footer a { color: var(--ink); text-decoration: none; font-weight: 800; }
+    @media (max-width: 800px) { .project-grid { grid-template-columns: 1fr 1fr; } .hero { padding-top: 78px; } }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 30px, 1080px); }
+      header { padding: 16px 0; }
+      .nav-right { gap: 14px; } .nav-right > a:not(.github-link) { display: none; }
+      .github-link { padding: 9px 12px; }
+      .hero { padding: 72px 0 58px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 285px; }
+      .about-panel { padding: 22px; }
+      .about-stamp { width: 52px; height: 52px; border-radius: 16px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto!important; transition: none!important; } }
+  </style>
 </head>
 <body>
-    <!-- Background Decorations -->
-    <div class="bg-blobs">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Amit home">
+        <img src="logo.png" alt="Amit logo"><span>amit<span class="gradient">.</span></span>
+      </a>
+      <div class="nav-right">
+        <a href="#home">Home</a>
+        <a href="#projects">Repositories</a>
+        <a href="#about">About</a>
+        <a class="github-link" href="https://github.com/Amit-develober" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.15 3.7 1.64.1-.72.4-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.62 5.23-5.11 5.51.4.35.75 1.03.75 2.08v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="wrap hero">
+      <span class="eyebrow">STUDENT DEVELOPER · INDIA</span>
+      <h1>Hey, I'm Amit.<br><span class="gradient">I build things</span><br>for the web.</h1>
+      <p class="intro">I enjoy turning ideas into useful digital products. Here are three projects I'm building, learning from, and improving one commit at a time.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">Explore repositories
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/Amit-develober" target="_blank" rel="noopener noreferrer">View GitHub profile</a>
+      </div>
+    </section>
+
+    <section class="wrap projects" id="projects">
+      <div class="section-head">
+        <div><div class="section-kicker">Selected work</div><h2>Featured repositories</h2></div>
+        <span class="count">03 PROJECTS</span>
+      </div>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="card-top">
+            <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h6"/></svg></div>
+            <span class="repo-mark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.15 3.7 1.64.1-.72.4-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.62 5.23-5.11 5.51.4.35.75 1.03.75 2.08v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></span>
+          </div>
+          <h3>DiL</h3>
+          <p>A digital library project focused on organizing and accessing learning resources through a clean web experience.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">Web</span><span class="tag">Library</span></div>
+          <div class="card-links">
+            <a href="https://amit-develober.github.io/DiL/" target="_blank" rel="noopener noreferrer">Live project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <a href="https://github.com/Amit-develober/DiL" target="_blank" rel="noopener noreferrer">Source code</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="card-top">
+            <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h5M8 17h8M7 4V2m10 2V2"/></svg></div>
+            <span class="repo-mark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.15 3.7 1.64.1-.72.4-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.62 5.23-5.11 5.51.4.35.75 1.03.75 2.08v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></span>
+          </div>
+          <h3>LMS</h3>
+          <p>A learning management system designed to bring course content and learning workflows into one place.</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Education</span><span class="tag">Web app</span></div>
+          <div class="card-links">
+            <a href="https://lms-sage-nine.vercel.app" target="_blank" rel="noopener noreferrer">Live project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <a href="https://github.com/Amit-develober/LMS" target="_blank" rel="noopener noreferrer">Source code</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="card-top">
+            <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 14.2 8.8 20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/><path d="m19 3 .7 1.8L21.5 5.5l-1.8.7L19 8l-.7-1.8-1.8-.7 1.8-.7z"/></svg></div>
+            <span class="repo-mark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.15 3.7 1.64.1-.72.4-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.62 5.23-5.11 5.51.4.35.75 1.03.75 2.08v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></span>
+          </div>
+          <h3>EduQuiz</h3>
+          <p>An interactive quiz platform that helps students practise topics, test understanding, and track learning progress.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Education</span><span class="tag">Quiz</span></div>
+          <div class="card-links">
+            <a href="https://amit-develober.github.io/EduQuiz/#/home" target="_blank" rel="noopener noreferrer">Live project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <a href="https://github.com/Amit-develober/EduQuiz" target="_blank" rel="noopener noreferrer">Source code</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap about" id="about">
+      <div class="about-panel">
+        <div>
+          <div class="about-label">A little about me</div>
+          <strong>Curious mind. Builder's mindset.</strong>
+          <p>I'm Amit, a student developer who likes exploring technology, learning by doing, and creating practical projects. This portfolio highlights the repositories I'm currently choosing to showcase.</p>
+        </div>
+        <div class="about-stamp" aria-hidden="true">&lt;/&gt;</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Amit. Built with curiosity and code.</span>
+      <a href="https://github.com/Amit-develober" target="_blank" rel="noopener noreferrer">@Amit-develober on GitHub ↗</a>
     </div>
-
-    <header id="site-header">
-        <nav>
-            <div class="logo" id="logo">
-                <span class="logo-icon"><img src="logo.png" alt="Amit Kushwaha Cyber Security Logo"></span>
-                <span class="logo-text">Amit <span class="logo-accent">Kushwaha</span></span>
-            </div>
-            <div class="nav-links">
-                <div class="nav-status">
-                    <span class="status-pulse"></span>
-                    <span>Available for Projects</span>
-                </div>
-                <a href="#hero-section" class="nav-link" aria-label="Navigate to Home">Home</a>
-                <a href="#about-skills" class="nav-link" aria-label="Navigate to About">About</a>
-                <a href="#project-grid" class="nav-link" aria-label="Navigate to Projects">Projects</a>
-                <a href="#contact" class="nav-link" aria-label="Navigate to Contact">Contact</a>
-            </div>
-        </nav>
-    </header>
-    
-    <main>
-        <section class="hero" id="hero-section">
-            <div class="hero-tag">
-                <i class="fas fa-terminal"></i>
-                <span id="typing-badge">Cyber Security Enthusiast</span>
-            </div>
-            <h1 id="main-heading">
-                <span class="heading-line">Hi, I'm Amit</span>
-                <span class="heading-line gradient-text">Securing the Future.</span>
-            </h1>
-            <p class="hero-subtitle">Class 11 student passionate about Cyber Security, Python development, and high-performance Vibe Coding.</p>
-        </section>
-
-        <!-- About & Skills Section -->
-        <section class="about-skills" id="about-skills">
-            <div class="section-grid">
-                <div class="about-card">
-                    <h3><i class="fas fa-user-shield"></i> About Me</h3>
-                    <p>I am a dedicated Class 11 student and independent developer pushing the boundaries of technology. My journey is focused on Cyber Security, Python engineering, and the philosophy of "Vibe Coding" — creating software that is technically superior and visually stunning.</p>
-
-                </div>
-                <div class="skills-card">
-                    <h3><i class="fas fa-code"></i> Core Skills</h3>
-                    <div class="skills-tags">
-                        <span class="skill-tag">Python Deep Dive</span>
-                        <span class="skill-tag">Cyber Security</span>
-                        <span class="skill-tag">Automation Architect</span>
-                        <span class="skill-tag">Technical UX</span>
-                    </div>
-                    <div class="tech-stack" style="margin-top: 1.5rem; display: flex; gap: 1rem; opacity: 0.7;">
-                        <i class="fab fa-python" title="Python"></i>
-                        <i class="fab fa-linux" title="Linux"></i>
-                        <i class="fab fa-github" title="GitHub"></i>
-                        <i class="fas fa-terminal" title="Terminal"></i>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="section-header">
-            <h2><i class="fas fa-cubes"></i> Featured Projects</h2>
-            <p>A collection of my creative work and technical experiments.</p>
-        </div>
-
-        <div class="icon-grid" id="project-grid">
-            <a href="https://amit-develober.github.io/EduQuiz/#/home" class="card" target="_blank" id="card-edquiz" style="--card-accent: #7c3aed; --card-accent-rgb: 124,58,237;">
-                <div class="card-accent-line"></div>
-                <div class="card-content">
-                    <div class="icon-wrapper">
-                        <div class="icon-bg">
-                            <i class="fas fa-brain"></i>
-                        </div>
-                    </div>
-                    <h3>EduQuiz</h3>
-                    <p>Interactive quiz platform for learning and self-assessment.</p>
-                    <div class="card-tags">
-                        <span class="tag">Education</span>
-                        <span class="tag">Quiz</span>
-                    </div>
-                </div>
-            </a>
-
-            <a href="https://amit-develober.github.io/GYMS/" class="card" target="_blank" id="card-gyms" style="--card-accent: #ff6a1c; --card-accent-rgb: 255,106,28;">
-                <div class="card-accent-line"></div>
-                <div class="card-content">
-                    <div class="icon-wrapper">
-                        <div class="icon-bg">
-                            <i class="fas fa-dumbbell"></i>
-                        </div>
-                    </div>
-                    <h3>Gym Management System</h3>
-                    <p>Premium member enrollment, attendance tracking, and finance manager.</p>
-                    <div class="card-tags">
-                        <span class="tag">Management</span>
-                        <span class="tag">Web App</span>
-                        <span class="tag" style="background: #f1f5f9; color: #475569;">JS / STORAGE</span>
-                    </div>
-                </div>
-            </a>
-
-            <a href="https://amit-develober.github.io/TKDM" class="card" target="_blank" id="card-tkdm" style="--card-accent: #dc2626; --card-accent-rgb: 220,38,38;">
-                <div class="card-accent-line"></div>
-                <div class="card-content">
-                    <div class="icon-wrapper">
-                        <div class="icon-bg">
-                            <i class="fas fa-hand-fist"></i>
-                        </div>
-                    </div>
-                    <h3>Taekwondo Management System</h3>
-                    <p>Martial arts academy platform for student tracking, belt ranks, and attendance.</p>
-                    <div class="card-tags">
-                        <span class="tag">Management</span>
-                        <span class="tag">Web App</span>
-                        <span class="tag" style="background: #f1f5f9; color: #475569;">JS / STORAGE</span>
-                    </div>
-                </div>
-            </a>
-
-            <a href="https://github.com/Amit-develober/Organizer" class="card Organizer" target="_blank" id="card-organizer" style="--card-accent: #f97316; --card-accent-rgb: 249,115,22;">
-                <div class="card-accent-line"></div>
-                <div class="card-content">
-                    <div class="icon-wrapper">
-                        <div class="icon-bg">
-                            <i class="fas fa-magic"></i>
-                        </div>
-                    </div>
-                    <h3>Organizer</h3>
-                    <p>Intelligent file management and automated directory organization.</p>
-                    <div class="card-tags">
-                        <span class="tag">Automation</span>
-                        <span class="tag" style="background: #f1f5f9; color: #475569;">PYTHON / OS</span>
-                    </div>
-                </div>
-            </a>
-
-            <a href="https://amit-develober.github.io/DiL" class="card" target="_blank" id="card-dil" style="--card-accent: #ec4899; --card-accent-rgb: 236,72,153;">
-                <div class="card-accent-line"></div>
-                <div class="card-content">
-                    <div class="icon-wrapper">
-                        <div class="icon-bg">
-                            <i class="fas fa-code-branch"></i>
-                        </div>
-                    </div>
-                    <h3>DiL</h3>
-                    <p>Advanced digital repository system</p>
-                    <div class="card-tags">
-                        <span class="tag">Resource</span>
-                        <span class="tag">Web</span>
-                    </div>
-                </div>
-            </a>
-
-            <a href="https://amit333.pythonanywhere.com/" class="card" target="_blank" id="card-improver" style="--card-accent: #8b5cf6; --card-accent-rgb: 139,92,246;">
-                <div class="card-accent-line"></div>
-                <div class="card-content">
-                    <div class="icon-wrapper">
-                        <div class="icon-bg">
-                            <i class="fas fa-rocket"></i>
-                        </div>
-                    </div>
-                    <h3>Improver</h3>
-                    <p>Personalized self-improvement tracking and performance analytics.</p>
-                    <div class="card-tags">
-                        <span class="tag">Productivity</span>
-                        <span class="tag" style="background: #f1f5f9; color: #475569;">FLASK / WEB</span>
-                    </div>
-                </div>
-            </a>
-
-            <a href="https://amit-develober.github.io/BG/" class="card" target="_blank" id="card-bg" style="--card-accent: #6366f1; --card-accent-rgb: 99,102,241;">
-                <div class="card-accent-line"></div>
-                <div class="card-content">
-                    <div class="icon-wrapper">
-                        <div class="icon-bg">
-                            <i class="fas fa-shield-virus"></i>
-                        </div>
-                    </div>
-                    <h3>BG Removal</h3>
-                    <p>AI-driven background subtraction for high-quality assets.</p>
-                    <div class="card-tags">
-                        <span class="tag">Computer Vision</span>
-                        <span class="tag" style="background: #f1f5f9; color: #475569;">PYTHON / AI</span>
-                    </div>
-                </div>
-            </a>
-
-            <a href="https://amit-develober.github.io/ScreenD/" class="card" target="_blank" id="card-screen" style="--card-accent: #06b6d4; --card-accent-rgb: 6,182,212;">
-                <div class="card-accent-line"></div>
-                <div class="card-content">
-                    <div class="icon-wrapper">
-                        <div class="icon-bg">
-                            <i class="fas fa-desktop"></i>
-                        </div>
-                    </div>
-                    <h3>Screen Recorder</h3>
-                    <p>Evidence capture tool for testing</p>
-                    <div class="card-tags">
-                        <span class="tag">System</span>
-                    </div>
-                </div>
-            </a>
-
-            <a href="https://amit-develober.github.io/DL/" class="card" target="_blank" id="card-library" style="--card-accent: #10b981; --card-accent-rgb: 16,185,129;">
-                <div class="card-accent-line"></div>
-                <div class="card-content">
-                    <div class="icon-wrapper">
-                        <div class="icon-bg">
-                            <i class="fas fa-user-secret"></i>
-                        </div>
-                    </div>
-                    <h3>Digital Library</h3>
-                    <p>High-integrity digital resource vault for students.</p>
-                    <div class="card-tags">
-                        <span class="tag">Database</span>
-                        <span class="tag">Security</span>
-                        <span class="tag" style="background: #f1f5f9; color: #475569;">JS / STORAGE</span>
-                    </div>
-                </div>
-            </a>
-
-            <a href="https://amit-develober.github.io/CP/" class="card" target="_blank" id="card-shrinker" style="--card-accent: #0ea5e9; --card-accent-rgb: 14,165,233;">
-                <div class="card-accent-line"></div>
-                <div class="card-content">
-                    <div class="icon-wrapper">
-                        <div class="icon-bg">
-                            <i class="fas fa-file-contract"></i>
-                        </div>
-                    </div>
-                    <h3>File Shrinker Pro</h3>
-                    <p>Advanced algorithmic file compression for secure storage.</p>
-                    <div class="card-tags">
-                        <span class="tag">Optimization</span>
-                        <span class="tag" style="background: #f1f5f9; color: #475569;">ALGORITHMS</span>
-                    </div>
-                </div>
-            </a>
-
-            <a href="https://amit-develober.github.io/jolly/" class="card" target="_blank" id="card-haha" style="--card-accent: #f59e0b; --card-accent-rgb: 245,158,11;">
-                <div class="card-accent-line"></div>
-                <div class="card-content">
-                    <div class="icon-wrapper">
-                        <div class="icon-bg">
-                            <i class="fas fa-ghost"></i>
-                        </div>
-                    </div>
-                    <h3>Cyber Fun</h3>
-                    <p>Interactive playground experiment</p>
-                    <div class="card-tags">
-                        <span class="tag">Fun</span>
-                        <span class="tag">UI</span>
-                    </div>
-                </div>
-            </a>
-
-            <a href="https://amit-develober.github.io/BMI/" class="card" target="_blank" id="card-bmi" style="--card-accent: #6366f1; --card-accent-rgb: 99,102,241;">
-                <div class="card-accent-line"></div>
-                <div class="card-content">
-                    <div class="icon-wrapper">
-                        <div class="icon-bg">
-                            <i class="fas fa-heartbeat"></i>
-                        </div>
-                    </div>
-                    <h3>BMI (Body Mass Index)</h3>
-                    <p>Health and metric analysis tool</p>
-                    <div class="card-tags">
-                        <span class="tag">Health</span>
-                        <span class="tag">Python</span>
-                    </div>
-                </div>
-            </a>
-
-            <a href="https://amit-develober.github.io/2048/" class="card" target="_blank" id="card-2048" style="--card-accent: #f59e0b; --card-accent-rgb: 245,158,11;">
-                <div class="card-accent-line"></div>
-                <div class="card-content">
-                    <div class="icon-wrapper">
-                        <div class="icon-bg">
-                            <i class="fas fa-puzzle-piece"></i>
-                        </div>
-                    </div>
-                    <h3>2048</h3>
-                    <p>Strategic number merging game</p>
-                    <div class="card-tags">
-                        <span class="tag">Game</span>
-                        <span class="tag">Logic</span>
-                    </div>
-                </div>
-            </a>
-
-            <a href="https://lms-sage-nine.vercel.app/dashboard" class="card" target="_blank" id="card-lms" style="--card-accent: #4f46e5; --card-accent-rgb: 79,70,229;">
-                <div class="card-accent-line"></div>
-                <div class="card-content">
-                    <div class="icon-wrapper">
-                        <div class="icon-bg">
-                            <i class="fas fa-graduation-cap"></i>
-                        </div>
-                    </div>
-                    <h3>LMS</h3>
-                    <p>Library Management System – Academic resource tracking platform.</p>
-                    <div class="card-tags">
-                        <span class="tag">Management</span>
-                        <span class="tag">Education</span>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <!-- Contact Section -->
-        <section class="contact-section" id="contact">
-            <div class="section-header">
-                <h2><i class="fas fa-envelope-open-text"></i> Get In Touch</h2>
-                <p>Have a question or want to collaborate? Click below to reveal my secure contact info.</p>
-            </div>
-            <div class="contact-container">
-                <div class="contact-box" id="contact-box">
-                    <button class="reveal-btn" id="reveal-btn">
-                        <i class="fas fa-lock"></i> Reveal Email Address
-                    </button>
-                    <div class="email-revealed" id="email-revealed" style="display: none;">
-                        <span class="email-text">rajukushwaha0891@gmail.com</span>
-                        <button class="copy-btn" id="copy-btn" title="Copy to clipboard" aria-label="Copy Email Address">
-                            <i class="fas fa-copy"></i>
-                        </button>
-                    </div>
-                    <div class="copy-success" id="copy-success">Email copied!</div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer id="site-footer">
-        <div class="footer-content">
-            <p>Designed & Developed by <span class="logo-accent gradient-text">Amit Kushwaha</span></p>
-            <p class="footer-sub">© 2026 — Class 11 Student | Cyber Security & Python</p>
-        </div>
-    </footer>
-
-    <style>
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 80px;
-        }
-        :root {
-            --primary-accent: #3b82f6;
-        }
-    </style>
-
-    <script>
-        // ===== Typing Effect for Hero Title & Badge =====
-        const typingBadge = document.getElementById('typing-badge');
-        const badgeTexts = ["Cyber Security Enthusiast", "Python Specialist", "Vibe Coder"];
-        let badgeIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-
-        function typeBadge() {
-            const currentText = badgeTexts[badgeIndex];
-            
-            if (isDeleting) {
-                typingBadge.textContent = currentText.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                typingBadge.textContent = currentText.substring(0, charIndex + 1);
-                charIndex++;
-            }
-
-            let typeSpeed = isDeleting ? 50 : 100;
-
-            if (!isDeleting && charIndex === currentText.length) {
-                typeSpeed = 2000; // Pause at end
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                badgeIndex = (badgeIndex + 1) % badgeTexts.length;
-                typeSpeed = 500;
-            }
-
-            setTimeout(typeBadge, typeSpeed);
-        }
-        
-        // Start typing effects
-        setTimeout(typeBadge, 1000);
-        
-        // ===== Contact Reveal & Copy Logic =====
-        const revealBtn = document.getElementById('reveal-btn');
-        const emailRevealed = document.getElementById('email-revealed');
-        const copyBtn = document.getElementById('copy-btn');
-        const copySuccess = document.getElementById('copy-success');
-
-        revealBtn.addEventListener('click', () => {
-            revealBtn.style.display = 'none';
-            emailRevealed.style.display = 'flex';
-            emailRevealed.classList.add('visible');
-        });
-
-        copyBtn.addEventListener('click', () => {
-            const email = "rajukushwaha0891@gmail.com";
-            navigator.clipboard.writeText(email).then(() => {
-                copySuccess.classList.add('show');
-                setTimeout(() => {
-                    copySuccess.classList.remove('show');
-                }, 2000);
-            });
-        });
-
-        // ===== Header shrink on scroll =====
-        let isScrolled = false;
-        const header = document.getElementById('site-header');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 60) {
-                if (!isScrolled) {
-                    header.classList.add('scrolled');
-                    isScrolled = true;
-                }
-            } else {
-                if (isScrolled) {
-                    header.classList.remove('scrolled');
-                    isScrolled = false;
-                }
-            }
-        }, { passive: true });
-    </script>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
