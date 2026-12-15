@@ -7,8 +7,15 @@ if (host) {
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
   camera.position.set(0, 0, 10.8);
 
-  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+  } catch (error) {
+    host.classList.add('webgl-unavailable');
+    console.warn('The interactive atom could not start; showing the lightweight fallback.', error);
+    return;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -16,6 +23,7 @@ if (host) {
   renderer.domElement.setAttribute('aria-label', 'Animated three-dimensional atom with orbiting electrons');
   renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;outline:none';
   host.appendChild(renderer.domElement);
+  host.classList.add('webgl-ready');
 
   scene.add(new THREE.AmbientLight(0xcaff82, 0.55));
   const key = new THREE.PointLight(0xeaffb4, 95, 18);
@@ -115,14 +123,11 @@ if (host) {
 
   let targetX = 0, targetY = 0, smoothX = 0, smoothY = 0;
   let spinBoostUntil = 0;
-  let captionTimer = 0;
   const triggerSpin = () => {
     spinBoostUntil = performance.now() + 2600;
     host.classList.remove('is-active');
     void host.offsetWidth;
     host.classList.add('is-active');
-    window.clearTimeout(captionTimer);
-    captionTimer = window.setTimeout(() => host.classList.remove('is-active'), 1500);
   };
   host.addEventListener('click', triggerSpin);
   host.addEventListener('keydown', event => {
@@ -157,7 +162,7 @@ if (host) {
 
   function animate() {
     frame = requestAnimationFrame(animate);
-    if (!visible) return;
+    if (!visible || document.hidden) return;
     const delta = Math.min(clock.getDelta(), 0.04);
     const t = clock.elapsedTime;
     smoothX += (targetX - smoothX) * 0.045;
