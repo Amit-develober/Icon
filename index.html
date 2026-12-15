@@ -70,6 +70,123 @@ h2{font-weight:700}
 @keyframes fallbackElectronCMobile{from{transform:translate(-50%,-50%) rotate(90deg) translateX(23vw) scale(.72)}to{transform:translate(-50%,-50%) rotate(450deg) translateX(23vw) scale(.72)}}
 @media(prefers-reduced-motion:reduce){.project,.project:before,.project:after,.project-icon,.project h3,.project-link{transition:none!important}.project:hover{transform:none}.fallback-orbit,.fallback-electron,.atom-fallback:before{animation:none!important}}
 
+
+/* ===== Refined typography below the hero ===== */
+#work .section-head h2,
+.about h2,
+.contact-box h2{
+  font-family:var(--display);
+  font-weight:800;
+  letter-spacing:-.065em;
+  line-height:1.06;
+  text-wrap:balance;
+}
+#work .section-head h2{
+  position:relative;
+  display:inline-block;
+  padding-bottom:12px;
+  background:linear-gradient(105deg,#fff 5%,#dce6d4 72%,#b7c7a8);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+#work .section-head h2:after{
+  content:"";
+  position:absolute;
+  left:2px;
+  bottom:0;
+  width:54px;
+  height:3px;
+  border-radius:4px;
+  background:linear-gradient(90deg,var(--lime),transparent);
+  box-shadow:0 0 14px #c7ff2240;
+}
+.section-head .eyebrow,
+.about .eyebrow,
+.contact-box .eyebrow{
+  font-size:.72rem;
+  font-weight:500;
+  letter-spacing:.16em;
+  opacity:.96;
+}
+.section-sub{
+  font-size:1rem;
+  line-height:1.7;
+  color:#bac4b7;
+  letter-spacing:-.015em;
+}
+.project h3{
+  font-family:var(--display);
+  font-size:1.36rem;
+  font-weight:700;
+  letter-spacing:-.055em;
+}
+.project p{
+  font-size:.93rem;
+  line-height:1.72;
+  color:#c0c8bd;
+  letter-spacing:-.012em;
+}
+.about h2{
+  font-size:clamp(2.65rem,5vw,4.65rem);
+  line-height:1.02;
+}
+.about h2 span{
+  display:inline-block;
+  background:linear-gradient(100deg,var(--lime),#e7ff9b 78%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 5px 20px #c7ff2218);
+}
+.about-copy{
+  font-size:1.08rem;
+  line-height:1.95;
+  color:#c3cbc0;
+  letter-spacing:-.018em;
+}
+.chips span{
+  font-size:.72rem;
+  font-weight:500;
+  letter-spacing:.07em;
+  color:#d5dfd0;
+  border-color:#d7e7ca20;
+  background:linear-gradient(135deg,#ffffff08,#c7ff2205);
+  transition:border-color .25s,color .25s,transform .25s,background .25s;
+}
+.chips span:hover{
+  border-color:#c7ff226b;
+  color:var(--lime);
+  background:#c7ff220b;
+  transform:translateY(-3px);
+}
+.contact-box h2{
+  font-size:clamp(2.65rem,5.2vw,4.6rem);
+  background:linear-gradient(100deg,#fff 10%,#dce6d4 85%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.contact-box p{
+  font-size:1.06rem;
+  color:#c0c9bc;
+  letter-spacing:-.015em;
+}
+.contact-box .btn{
+  font-weight:700;
+  box-shadow:0 8px 28px #c7ff2218;
+}
+footer{
+  font-weight:500;
+  letter-spacing:.08em;
+}
+@media(max-width:700px){
+  #work .section-head h2{font-size:2.35rem}
+  .project h3{font-size:1.3rem}
+  .project p{font-size:.9rem}
+  .about-copy{font-size:1rem;line-height:1.85}
+}
+
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a><div class="noise"></div><div class="progress" id="progress"></div>
