@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 
 const host = document.getElementById('atom');
-if (host) {
+// Keep the mobile layout clean and avoid initializing WebGL on small screens.
+if (host && !window.matchMedia('(max-width: 700px)').matches) {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
