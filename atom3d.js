@@ -115,7 +115,15 @@ if (host) {
 
   let targetX = 0, targetY = 0, smoothX = 0, smoothY = 0;
   let spinBoostUntil = 0;
-  const triggerSpin = () => { spinBoostUntil = performance.now() + 2600; }; 
+  let captionTimer = 0;
+  const triggerSpin = () => {
+    spinBoostUntil = performance.now() + 2600;
+    host.classList.remove('is-active');
+    void host.offsetWidth;
+    host.classList.add('is-active');
+    window.clearTimeout(captionTimer);
+    captionTimer = window.setTimeout(() => host.classList.remove('is-active'), 1500);
+  };
   host.addEventListener('click', triggerSpin);
   host.addEventListener('keydown', event => {
     if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); triggerSpin(); }
