@@ -213,9 +213,17 @@ footer{
     display: none !important;
   }
 }
+
+/* ===== Subtle animated deep-space starfield ===== */
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.78}
+header{z-index:10}
+main,footer{position:relative;z-index:1}
+.noise{z-index:20}
+@media(prefers-reduced-motion:reduce){#starfield{opacity:.48}}
+
 </style>
 </head>
-<body><a class="skip-link" href="#main-content">Skip to content</a><div class="noise"></div><div class="progress" id="progress"></div>
+<body><canvas id="starfield" aria-hidden="true"></canvas><a class="skip-link" href="#main-content">Skip to content</a><div class="noise"></div><div class="progress" id="progress"></div>
 <header class="wrap"><a class="brand" href="#home" aria-label="Amit home"><img src="icon.svg" alt="Amit logo"></a><button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-controls="nav" aria-expanded="false">☰</button><nav class="nav" id="nav"><a class="active" href="#home">Home</a><a href="#about">About</a><a href="#work">Projects</a><a href="#contact">Contact</a><a class="talk" href="#contact">Let's Talk ↗</a></nav></header>
 <main id="main-content">
 <section class="hero wrap" id="home"><div class="hero-copy"><p class="hello">Hi, I'm Amit <span>👋</span></p><h1>I Build Digital<br><span>Experiences</span><br>That Matter.</h1><p class="hero-desc">Student developer. Creative builder. I turn bold ideas into useful digital experiences — with clean interfaces, thoughtful details, and a little motion.</p><div class="actions"><a class="btn primary" href="#work">View My Work <span>↗</span></a><a class="btn secondary" href="https://github.com/Amit-develober" target="_blank" rel="noopener">GitHub Profile ↗</a></div></div>
@@ -247,4 +255,49 @@ const progress=document.getElementById('progress');function updateProgress(){con
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 const atom=document.getElementById('atom');let raf=0;function moveAtom(e){const r=atom.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{atom.style.setProperty('--mx',(x*18)+'px');atom.style.setProperty('--my',(y*16)+'px');atom.style.setProperty('--rx',(-y*10)+'deg');atom.style.setProperty('--ry',(x*13)+'deg')})}function resetAtom(){atom.style.setProperty('--mx','0px');atom.style.setProperty('--my','0px');atom.style.setProperty('--rx','0deg');atom.style.setProperty('--ry','0deg')}atom.addEventListener('pointermove',moveAtom);atom.addEventListener('pointerleave',resetAtom);function updateAtomOnScroll(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const max=document.documentElement.scrollHeight-innerHeight,p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;atom.style.setProperty('--scroll-rotate',(p*105)+'deg');atom.style.setProperty('--scroll-scale',(1-p*.13).toFixed(3))}addEventListener('scroll',updateAtomOnScroll,{passive:true});addEventListener('resize',updateAtomOnScroll);updateAtomOnScroll();
 const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('nav');menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'×':'☰';menuBtn.setAttribute('aria-label',open?'Close navigation':'Open navigation')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';menuBtn.setAttribute('aria-label','Open navigation')}));menuBtn.setAttribute('aria-label','Open navigation');const navLinks=[...nav.querySelectorAll('a[href^="#"]')].filter(a=>a.getAttribute('href')!=='#contact' || document.querySelector('#contact'));const sections=navLinks.map(a=>({link:a,section:document.querySelector(a.getAttribute('href'))})).filter(x=>x.section);const sectionObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){sections.forEach(({link,section})=>{const active=section===entry.target;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')})}})},{rootMargin:'-35% 0px -55% 0px',threshold:0});sections.forEach(({section})=>sectionObserver.observe(section));document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+<script>
+(()=> {
+  const canvas=document.getElementById('starfield');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d',{alpha:true});
+  if(!ctx)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w=0,h=0,dpr=1,stars=[],raf=0,last=0;
+  const rand=(a,b)=>Math.random()*(b-a)+a;
+  function resize(){
+    dpr=Math.min(devicePixelRatio||1,1.6);
+    w=innerWidth;h=innerHeight;
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    canvas.style.width=w+'px';canvas.style.height=h+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const count=Math.min(170,Math.max(42,Math.round(w*h/(innerWidth<700?12500:8500))));
+    stars=Array.from({length:count},()=>({
+      x:rand(0,w),y:rand(0,h),r:rand(.45,1.45),
+      alpha:rand(.22,.82),phase:rand(0,Math.PI*2),
+      speed:rand(.35,1.15),tint:Math.random()<.16
+    }));
+    draw(0);
+  }
+  function draw(time){
+    ctx.clearRect(0,0,w,h);
+    for(const s of stars){
+      const pulse=reduce?1:(.72+Math.sin(time*.00065*s.speed+s.phase)*.28);
+      const a=s.alpha*pulse;
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=s.tint?'rgba(199,255,110,'+(a*.8)+')':'rgba(231,239,255,'+a+')';
+      ctx.fill();
+      if(s.r>1.12){
+        ctx.beginPath();ctx.arc(s.x,s.y,s.r*3.1,0,Math.PI*2);
+        ctx.fillStyle='rgba(199,255,90,'+(a*.075)+')';ctx.fill();
+      }
+    }
+    if(!reduce)raf=requestAnimationFrame(draw);
+  }
+  addEventListener('resize',resize,{passive:true});
+  if(reduce){resize();return}
+  resize();
+  cancelAnimationFrame(raf);
+  raf=requestAnimationFrame(draw);
+})();
 </script><script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script><script type="module" src="atom3d.js"></script>\n</body></html>
