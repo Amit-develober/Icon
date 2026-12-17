@@ -9,7 +9,7 @@ A personal developer portfolio showcasing selected projects, experiments, and an
 - Dark visual system with a neon-lime accent palette.
 - Responsive layout for desktop and mobile.
 - Interactive atom with five orbital paths, animated electrons, pointer response, and a lightweight CSS fallback.
-- Featured project links for DiL, LMS, and EduQuiz.
+- Featured project links for DiL and EduQuiz.
 - Accessible navigation, keyboard focus states, skip link, and reduced-motion support.
 - Static deployment through GitHub Pages.
 
