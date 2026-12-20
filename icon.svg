@@ -1,31 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
-  <title id="title">Icon — Amit's developer portfolio</title>
+  <title id="title">AM — Amit</title>
   <defs>
-    <linearGradient id="lime" x1="20" y1="12" x2="106" y2="116" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#efffbf"/>
-      <stop offset=".48" stop-color="#c7ff22"/>
-      <stop offset="1" stop-color="#78ae0d"/>
+    <linearGradient id="metal" x1="24" y1="18" x2="103" y2="111" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff8e9"/><stop offset=".48" stop-color="#d9d2c7"/><stop offset="1" stop-color="#85817c"/>
     </linearGradient>
-    <linearGradient id="orbit" x1="12" y1="42" x2="116" y2="88" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#f0ffc4"/>
-      <stop offset=".5" stop-color="#c7ff22"/>
-      <stop offset="1" stop-color="#8fc51b"/>
+    <linearGradient id="orbit" x1="12" y1="30" x2="116" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f6eee1"/><stop offset=".55" stop-color="#c9c2b8"/><stop offset="1" stop-color="#77736e"/>
     </linearGradient>
-    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="3.2" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
   </defs>
-  <rect width="128" height="128" rx="29" fill="#090d08"/>
-  <rect x="1" y="1" width="126" height="126" rx="28" fill="none" stroke="#c7ff22" stroke-opacity=".16"/>
-  <path d="M43 29h42v10H43zM58 39h12v56H58z" fill="url(#lime)"/>
-  <path d="M43 96h42v7H43z" fill="url(#lime)" opacity=".82"/>
-  <g fill="none" stroke="url(#orbit)" stroke-width="2.4" filter="url(#glow)">
-    <ellipse cx="64" cy="65" rx="51" ry="19" transform="rotate(-31 64 65)" opacity=".95"/>
-    <ellipse cx="64" cy="65" rx="51" ry="19" transform="rotate(31 64 65)" opacity=".78"/>
-    <ellipse cx="64" cy="65" rx="49" ry="17" transform="rotate(90 64 65)" opacity=".58"/>
+  <rect width="128" height="128" rx="25" fill="#080808"/>
+  <g fill="none" stroke="url(#orbit)" stroke-width="2.5" stroke-linecap="round">
+    <path d="M25 91C5 63 17 25 43 25c18 0 37 16 51 34" />
+    <path d="M35 104c29 17 76 4 77-30 1-20-16-42-39-49" />
+    <path d="M17 65c14-31 62-50 91-27" opacity=".9"/>
   </g>
-  <circle cx="64" cy="65" r="5.8" fill="#efffbf" filter="url(#glow)"/>
-  <circle cx="108" cy="41" r="3.2" fill="#c7ff22"/>
-  <circle cx="18" cy="79" r="2.5" fill="#a9e915"/>
+  <g fill="none" stroke="url(#metal)" stroke-width="5.2" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M35 91 57 43 80 91"/>
+    <path d="M46 70h22"/>
+    <path d="M70 79 94 53v38"/>
+  </g>
+  <circle cx="95" cy="26" r="4.8" fill="url(#metal)"/>
+  <circle cx="25" cy="94" r="4.1" fill="url(#metal)"/>
+  <circle cx="99" cy="103" r="3.6" fill="url(#metal)"/>
 </svg>
