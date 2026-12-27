@@ -23,6 +23,17 @@ header{height:82px;display:flex;align-items:center;justify-content:space-between
 .visual{height:510px;position:relative;display:grid;place-items:center;perspective:1100px;isolation:isolate}
 .dev-workspace{width:min(100%,500px);height:440px;position:relative;transform-style:preserve-3d;animation:workspaceFloat 9s ease-in-out infinite}
 .workspace-glow{position:absolute;inset:13% 8%;border-radius:50%;background:radial-gradient(ellipse,#68e4ff20,transparent 68%);filter:blur(18px);z-index:-1}
+/* Subtle pointer-hover depth: transforms stay on the individual layers. */
+.code-window,.terminal-panel,.project-float,.stack-chip{transition:transform .38s cubic-bezier(.2,.8,.2,1),border-color .38s,box-shadow .38s}
+.dev-workspace:hover .code-window{transform:rotateY(-5deg) rotateX(2deg) translate3d(-3px,-7px,48px);border-color:#68e4ff99;box-shadow:0 34px 75px #0009,0 0 28px #68e4ff18}
+.dev-workspace:hover .terminal-panel{transform:translate3d(-5px,-12px,100px) rotateY(8deg);border-color:#c5ff4a88}
+.dev-workspace:hover .project-float{transform:translate3d(5px,-9px,110px) rotateY(-8deg);border-color:#68e4ff88}
+.dev-workspace:hover .stack-chip{transform:translate3d(0,-6px,75px)}
+.dev-workspace:hover .workspace-glow{opacity:1}
+.workspace-glow{transition:opacity .4s}
+@media(hover:none){.dev-workspace:hover .code-window,.dev-workspace:hover .terminal-panel,.dev-workspace:hover .project-float,.dev-workspace:hover .stack-chip{transform:none}}
+@media(prefers-reduced-motion:reduce){.code-window,.terminal-panel,.project-float,.stack-chip,.workspace-glow{transition:none}}
+
 .code-window{position:absolute;left:9%;top:15%;width:79%;height:64%;border:1px solid #8ca5c755;border-radius:16px;background:linear-gradient(145deg,#172437f2,#0b1320f5);box-shadow:0 28px 65px #0008,0 0 0 1px #ffffff08;overflow:hidden;transform:rotateY(-9deg) rotateX(4deg) translateZ(35px)}
 .window-bar{height:42px;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid #ffffff14;background:#ffffff06}
 .window-dot{width:8px;height:8px;border-radius:50%;background:#ff7b78}.window-dot:nth-child(2){background:#ffd166}.window-dot:nth-child(3){background:#8bdc85}
