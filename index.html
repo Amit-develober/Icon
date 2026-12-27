@@ -324,6 +324,42 @@ footer{border-top-color:rgba(226,211,176,.14);color:#777266;font-size:.62rem;let
 }
 @media(prefers-reduced-motion:reduce){.atom-stage{transition:none}}
 
+
+/* ===== Refinement: quieter atom, more substantial project cards ===== */
+#atom.atom-stage{opacity:.32;filter:drop-shadow(0 0 16px rgba(201,173,120,.09))}
+#atom .atom-fallback{opacity:.58}
+#atom canvas{opacity:.68}
+.project-grid{gap:22px}
+.project{
+  min-height:218px;
+  padding:32px;
+  gap:22px;
+}
+.project-main-link{gap:30px}
+.project-icon{width:76px;height:76px}
+.project-icon svg{width:39px;height:39px}
+.project h3{font-size:2rem;line-height:1.05;margin-bottom:10px}
+.project p{font-size:1rem;line-height:1.75;max-width:290px}
+.project-link{font-size:1.7rem}
+.project-source{font-size:.78rem;padding:10px 15px;margin-left:106px}
+@media(max-width:1050px){
+  .project{min-height:205px;padding:27px}
+  .project-main-link{gap:22px}
+  .project-icon{width:68px;height:68px}
+  .project h3{font-size:1.85rem}
+}
+@media(max-width:700px){
+  #atom.atom-stage{opacity:.25}
+  .project-grid{gap:16px}
+  .project{min-height:190px;padding:23px}
+  .project-main-link{gap:18px}
+  .project-icon{width:62px;height:62px}
+  .project-icon svg{width:34px;height:34px}
+  .project h3{font-size:1.75rem}
+  .project p{font-size:.95rem;line-height:1.65}
+  .project-source{font-size:.75rem;padding:9px 13px;margin-left:80px}
+}
+
 </style>
 </head>
 <body><canvas id="starfield" aria-hidden="true"></canvas><a class="skip-link" href="#main-content">Skip to content</a><div class="noise"></div><div class="progress" id="progress"></div>
