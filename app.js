@@ -120,6 +120,25 @@
     stage.addEventListener('pointerleave', () => { stageIn.style.transform = ''; });
   }
 
+  /* Live project previews: each real site is loaded in a scaled iframe, but only once its card
+     approaches the viewport (only once it is visible in lite mode) so the page stays fast. */
+  $$('.mock-screen').forEach(screen => {
+    const frame = $('.mock-frame', screen);
+    const fit = () => {
+      const s = screen.clientWidth / 1200;
+      screen.style.setProperty('--s', s);
+      screen.style.height = Math.round(560 * s) + 'px';
+    };
+    fit(); addEventListener('resize', fit, { passive: true });
+    const io = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      frame.addEventListener('load', () => frame.classList.add('on'), { once: true });
+      frame.src = screen.dataset.live;
+    }, { rootMargin: lite ? '0px' : '400px' });
+    io.observe(screen);
+  });
+
   /* Terminal typing */
   const term = $('#termLines');
   const script = [
