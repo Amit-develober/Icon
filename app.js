@@ -1,6 +1,10 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
+  /* Lite mode for low-end devices: few CPU cores or little memory. Keeps content animations, drops decorative ones. */
+  const lite = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  if (lite) document.documentElement.classList.add('lite');
+  const heavy = fine && !reduce && !lite;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -16,14 +20,22 @@
     Promise.race([Promise.all([min, loaded]), new Promise(r => setTimeout(r, 2600))]).then(unlock);
   }
 
-  /* Custom cursor */
-  if (fine && !reduce) {
+  /* Custom cursor (its loop stops when the cursor is idle) */
+  if (heavy) {
     document.body.classList.add('cursor-on');
     const dot = $('#cur'), ring = $('#curRing');
-    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
-    addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; dot.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`; }, { passive: true });
-    const loop = () => { rx += (x - rx) * 0.16; ry += (y - ry) * 0.16; ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(loop); };
-    loop();
+    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, running = false;
+    const loop = () => {
+      rx += (x - rx) * 0.16; ry += (y - ry) * 0.16;
+      ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+      if (Math.abs(x - rx) > 0.3 || Math.abs(y - ry) > 0.3) requestAnimationFrame(loop); else running = false;
+    };
+    addEventListener('pointermove', e => {
+      x = e.clientX; y = e.clientY;
+      dot.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`;
+      if (!running) { running = true; requestAnimationFrame(loop); }
+    }, { passive: true });
+    ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
     const hot = 'a, button, [data-tilt], .chips span, .stat';
     document.addEventListener('pointerover', e => { if (e.target.closest(hot)) ring.classList.add('hover'); });
     document.addEventListener('pointerout', e => { if (e.target.closest(hot)) ring.classList.remove('hover'); });
@@ -48,7 +60,7 @@
   const onScroll = () => {
     header.classList.toggle('scrolled', scrollY > 20);
     const max = document.documentElement.scrollHeight - innerHeight;
-    progress.style.width = (max ? scrollY / max * 100 : 0) + '%';
+    progress.style.transform = 'scaleX(' + (max ? scrollY / max : 0) + ')';
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
@@ -75,33 +87,37 @@
   };
 
   /* Magnetic buttons */
-  if (fine && !reduce) $$('[data-magnetic]').forEach(el => {
+  if (heavy) $$('[data-magnetic]').forEach(el => {
     el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); const dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2; el.style.transform = `translate(${dx * 0.22}px,${dy * 0.22}px)`; });
     el.addEventListener('pointerleave', () => { el.style.transform = ''; });
   });
 
-  /* Tilt cards with spotlight */
-  if (fine && !reduce) $$('[data-tilt]').forEach(card => {
+  /* Tilt cards with spotlight (the spotlight is a moving layer, so nothing repaints) */
+  if (heavy) $$('[data-tilt]').forEach(card => {
     card.addEventListener('pointermove', e => {
       const r = card.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-      card.style.setProperty('--mx', px * 100 + '%'); card.style.setProperty('--my', py * 100 + '%');
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px'); card.style.setProperty('--my', (e.clientY - r.top) + 'px');
       card.style.transform = `perspective(900px) rotateX(${(0.5 - py) * 7}deg) rotateY(${(px - 0.5) * 9}deg) translateY(-4px)`;
     });
     const reset = () => { card.style.transform = ''; };
     card.addEventListener('pointerleave', reset); card.addEventListener('pointercancel', reset);
   });
 
-  /* Hero parallax */
-  const stage = $('#stage'), stageIn = $('#stageIn'), layers = $$('[data-depth]', stage);
-  if (fine && !reduce) {
+  /* Hero parallax: one composited 3D rotation (depth comes from the layers' translateZ), throttled to one update per frame */
+  const stage = $('#stage'), stageIn = $('#stageIn');
+  if (heavy) {
+    let queued = false;
     stage.addEventListener('pointermove', e => {
-      const r = stage.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
-      stageIn.style.transform = `rotateY(${nx * 10}deg) rotateX(${-ny * 8}deg)`;
-      layers.forEach(l => { const d = +l.dataset.depth; l.style.translate = `${-nx * d}px ${-ny * d}px`; });
-    });
-    stage.addEventListener('pointerleave', () => { stageIn.style.transform = ''; layers.forEach(l => l.style.translate = ''); });
+      if (queued) return; queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        const r = stage.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+        stageIn.style.transform = `rotateY(${nx * 10}deg) rotateX(${-ny * 8}deg)`;
+      });
+    }, { passive: true });
+    stage.addEventListener('pointerleave', () => { stageIn.style.transform = ''; });
   }
 
   /* Terminal typing */
@@ -170,32 +186,45 @@
   tickClock(); setInterval(tickClock, 15000);
   $('#year').textContent = new Date().getFullYear();
 
-  /* Reactive dot grid */
+  /* Reactive dot grid: the base grid is drawn once; each frame only the dots near the cursor are
+     redrawn on top, and the loop stops completely when the cursor is idle or off-screen. */
   const canvas = $('#grid'), ctx = canvas.getContext('2d');
-  if (ctx) {
-    let w, h, dpr, cols, rows, gap = 30, mx = -9999, my = -9999, smx = -9999, smy = -9999, raf;
-    const resize = () => {
-      dpr = Math.min(devicePixelRatio || 1, 1.5); w = innerWidth; h = innerHeight;
-      canvas.width = w * dpr; canvas.height = h * dpr; canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); cols = Math.ceil(w / gap) + 1; rows = Math.ceil(h / gap) + 1;
-      if (reduce) draw(true);
+  if (ctx && !lite) {
+    const gap = 34, radius = 200;
+    let w, h, cols, rows, base, mx = -9999, my = -9999, smx = -9999, smy = -9999, raf = 0;
+    const buildBase = () => {
+      base = document.createElement('canvas'); base.width = w; base.height = h;
+      const b = base.getContext('2d'); b.fillStyle = 'rgba(139,143,192,.07)';
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) b.fillRect(i * gap - 1, j * gap - 1, 2, 2);
     };
-    const draw = still => {
-      ctx.clearRect(0, 0, w, h);
-      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-        const x = i * gap, y = j * gap;
-        const dx = x - smx, dy = y - smy, d = Math.hypot(dx, dy), inf = Math.max(0, 1 - d / 240);
-        if (inf < 0.02 && !still) { ctx.globalAlpha = 0.07; ctx.fillStyle = '#8b8fc0'; ctx.fillRect(x - 1, y - 1, 2, 2); continue; }
-        ctx.globalAlpha = 0.07 + inf * 0.8; ctx.fillStyle = inf > 0.05 ? (i + j) % 2 ? '#22d3ee' : '#a855f7' : '#8b8fc0';
+    const resize = () => {
+      w = innerWidth; h = innerHeight; cols = Math.ceil(w / gap) + 1; rows = Math.ceil(h / gap) + 1;
+      canvas.width = w; canvas.height = h; canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+      buildBase(); ctx.drawImage(base, 0, 0);
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h); ctx.drawImage(base, 0, 0);
+      const i0 = Math.max(0, Math.floor((smx - radius) / gap)), i1 = Math.min(cols - 1, Math.ceil((smx + radius) / gap));
+      const j0 = Math.max(0, Math.floor((smy - radius) / gap)), j1 = Math.min(rows - 1, Math.ceil((smy + radius) / gap));
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+        const x = i * gap, y = j * gap, d = Math.hypot(x - smx, y - smy), inf = Math.max(0, 1 - d / radius);
+        if (inf < 0.03) continue;
+        ctx.globalAlpha = 0.07 + inf * 0.8; ctx.fillStyle = (i + j) % 2 ? '#22d3ee' : '#a855f7';
         const s = 2 + inf * 2.4; ctx.fillRect(x - s / 2, y - s / 2, s, s);
       }
       ctx.globalAlpha = 1;
     };
-    const loop = () => { smx += (mx - smx) * 0.08; smy += (my - smy) * 0.08; draw(); raf = requestAnimationFrame(loop); };
+    const step = () => {
+      smx += (mx - smx) * 0.14; smy += (my - smy) * 0.14;
+      draw(); raf = 0;
+      if (Math.abs(mx - smx) > 0.5 || Math.abs(my - smy) > 0.5) raf = requestAnimationFrame(step);
+    };
+    const wake = () => { if (!raf) raf = requestAnimationFrame(step); };
     resize(); addEventListener('resize', resize, { passive: true });
-    if (!reduce) {
-      if (fine) addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
-      loop(); document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else loop(); });
-    } else { smx = innerWidth / 2; smy = innerHeight / 2; draw(true); }
+    if (fine && !reduce) {
+      addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; wake(); }, { passive: true });
+      document.addEventListener('pointerleave', () => { mx = -9999; my = -9999; wake(); });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else wake(); });
+    }
   }
 })();
