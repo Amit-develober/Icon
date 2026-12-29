@@ -1,34 +1,35 @@
 # Icon — Amit's Developer Portfolio
 
-A personal developer portfolio showcasing selected projects, experiments, and an interactive 3D atom.
+A personal developer portfolio with a purple → cyan brand system, motion-rich interactions and a fully responsive layout.
 
 **Live site:** https://amit-develober.github.io/Icon/
 
 ## Highlights
 
-- Dark visual system with a neon-lime accent palette.
-- Responsive layout for desktop and mobile.
-- Interactive atom with five orbital paths, animated electrons, pointer response, and a lightweight CSS fallback.
-- Featured project links for DiL and EduQuiz.
-- Accessible navigation, keyboard focus states, skip link, and reduced-motion support.
-- Static deployment through GitHub Pages.
+- Animated preloader with the hexagon mark, custom cursor, and a reactive dot-grid background.
+- Hero with line-by-line headline reveal, rotating word, 3D parallax "floating workspace" and magnetic buttons.
+- Scrolling skills marquee, 3D-tilt project cards with cursor spotlight and CSS-drawn app mockups.
+- About section with a typing terminal, animated counters and a live public-repo count from the GitHub API (with a graceful fallback).
+- Contact panel with copy-to-clipboard and toast, live IST clock in the footer.
+- Accessible: skip link, keyboard focus states, semantic markup, `prefers-reduced-motion` support, and no custom cursor on touch devices.
+- Zero build step and no dependencies — plain HTML, CSS and JavaScript.
 
 ## Built with
 
 - HTML
 - CSS
-- JavaScript
-- Three.js
+- JavaScript (vanilla)
 
 ## Project files
 
-- `index.html` — page structure, styles, navigation, and interactions.
-- `atom3d.js` — Three.js atom scene and animation.
-- `icon.svg` — portfolio mark and browser favicon.
+- `index.html` — page markup.
+- `styles.css` — design system, layout and animations.
+- `app.js` — interactions (preloader, cursor, reveals, tilt, terminal, counters, dot grid).
+- `icon.svg` — browser favicon.
 
 ## Run locally
 
-Open `index.html` using a local development server. The 3D atom loads Three.js from a CDN, so an internet connection is needed for the WebGL version. If WebGL is unavailable, the page keeps its CSS atom fallback.
+Open `index.html` directly in a browser, or serve the folder with any static server (e.g. `python3 -m http.server`). Fonts load from Google Fonts; the repo counter uses the public GitHub API and falls back to a cached value if unavailable.
 
 ---
 
